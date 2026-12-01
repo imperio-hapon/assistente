@@ -635,7 +635,7 @@ D.sellers.forEach(s => { s.demitido = /DESLIG|DEMIT/i.test(s.quart?.status || ''
 const semZer = s => !!s.demitido || !!s.situacao || /DESLIG|DEMIT|AFAST|LICEN|F[ÉE]RIAS/i.test(s.quart?.status || '');
 const DEMITIDOS = new Set(D.sellers.filter(s => s.demitido || s.situacao).map(s => s.nome));
 const SITUACAO = Object.fromEntries(D.sellers.filter(s => s.situacao).map(s => [s.nome, s.situacao]));
-const QM_FORA = {"GABRIELA REIS": "Atestado Médico", "GIOVANNA SANTANA": "Vendedor ADM", "TATI SILVA": "Vendedor ADM", "LUANA RIBEIRO": "Vendedor ADM", "PATRICIA LIMA": "Vendedor ADM"};  // 27/11: as 4 vendedoras ADM da Fênix fora da meta de monitoria (pedido da usuária)  // fora da meta de monitoria (18/11): meta 0 e nome em vermelho; 24/11: Jaqueline Silva e Mariana Felix reativadas
+const QM_FORA = {"GABRIELA REIS": "Atestado Médico", "TATI SILVA": "Vendedor ADM", "PATRICIA LIMA": "Vendedor ADM"};  // 01/12: Luana Ribeiro e Giovanna Santana voltam a ter meta de monitoria  // 27/11: as 4 vendedoras ADM da Fênix fora da meta de monitoria (pedido da usuária)  // fora da meta de monitoria (18/11): meta 0 e nome em vermelho; 24/11: Jaqueline Silva e Mariana Felix reativadas
 const QM_FORA_NOMES = new Set(D.sellers.filter(s => QM_FORA[s.key]).map(s => s.nome));
 function pintaDemitidos(root) {
   root.querySelectorAll('td, button.lnk, li, span, b, a').forEach(el => { const t = (el.childElementCount ? '' : el.textContent).trim().replace(/^\d+º\s*/, '').replace(/\s*·.*$/, '');
