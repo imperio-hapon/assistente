@@ -786,7 +786,7 @@ function renderTabs() {
   $('#supTabs').innerHTML = [IMP_TEAM, ...[...D.teams].sort((a, b) => pctTeam(b.id) - pctTeam(a.id))].map(t => {
     const ss = teamSellers(t.id); const meta = ss.reduce((a, s) => a + s.meta, 0); const tot = ss.reduce((a, s) => a + s.total, 0);
     const imp = t.id === 'imperio'; const lab = t.nome !== t.sup ? t.nome : 'Equipe';
-    return `<button class="suptab${imp ? ' imp' : ''}" role="tab" aria-selected="${t.id === state.team}" data-t="${t.id}">${imp ? '' : `<small><b class="eqn">${esc(lab)}</b></small><small>${esc(t.cargo)}</small>`}<b>${esc(t.sup)}</b><small>${fmt(tot)} de ${fmt(meta)} · ${meta > 0 ? P1(tot / meta * 100) : '—'}</small></button>`;
+    return `<button class="suptab${imp ? ' imp' : ''}" role="tab" aria-selected="${t.id === state.team}" data-t="${t.id}">${imp ? '' : `<small><b class="eqn">${esc(lab)}</b></small><small>${esc(t.cargo)}</small>`}<b>${esc(t.sup)}</b>${imp ? `<small>${fmt(tot)} de ${fmt(meta)} · ${meta > 0 ? P1(tot / meta * 100) : '—'}</small>` : `<small class="asst">Asst. ${esc(({"humberto": "Jennifer Graciano", "luiz": "Sônia Lino", "junio": "Danilo Fogaça", "emanuele": "Simone Brito", "elaine": "Thamiris Francisquelli", "fabiene": "A definir"})[t.id] || 'A definir')}</small>`}</button>`;  /* 07/12: assistente de cada equipe */
   }).join('');
   $('#supTabs').querySelectorAll('.suptab').forEach(b => b.onclick = () => { state.team = b.dataset.t; save(); render(); });
   const sb = $('#subTabs'); if (!sb) return;  // 25/11: as seções da equipe ficam dentro da aba Equipes/Supervisão
